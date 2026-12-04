@@ -12,10 +12,8 @@
   environment.systemPackages = with pkgs; [
     # Required for Noctalia's GTK3 template
     adw-gtk3
-    # seahorse's ssh-askpass lives in libexec; put it on PATH for SSH_ASKPASS in the compositor configs.
-    (writeShellScriptBin "seahorse-ssh-askpass" ''
-      exec ${seahorse}/libexec/seahorse/ssh-askpass "$@"
-    '')
+
+
     # Wayland clipboard CLI
     wl-clipboard
 
@@ -30,6 +28,13 @@
   # Deliberately no xwayland-satellite: the goal is a session without X,
   # so apps that need X simply won't start.
   programs.niri.enable = true;
+
+  # Graphical passphrase prompt for ssh, preferred over the terminal even when one is attached.
+  programs.ssh = {
+    enableAskPassword = true;
+    askPassword = "${pkgs.seahorse}/libexec/seahorse/ssh-askpass";
+  };
+  environment.sessionVariables.SSH_ASKPASS_REQUIRE = "prefer";
 
   # Real-time scheduling for PipeWire, so audio doesn't crackle under load.
   security.rtkit.enable = true;

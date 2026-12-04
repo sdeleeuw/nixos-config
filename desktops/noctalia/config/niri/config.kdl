@@ -88,7 +88,6 @@ output "eDP-1" {
     // mode "1920x1080@120.030"
 
     // You can use integer or fractional scale, for example use 1.5 for 150% scale.
-    // infinity's built-in panel.
     scale 1.5
 
     // Transform allows to rotate the output counter-clockwise, valid values are:
@@ -273,7 +272,7 @@ layout {
 // See the binds section below for more spawn examples.
 
 // Noctalia is the shell (bar, dock, launcher, notifications, lock screen).
-// https://docs.noctalia.dev/noctalia/v5.0.1/compositor-settings/niri/
+// https://docs.noctalia.dev/noctalia/compositor-settings/niri/
 spawn-at-startup "noctalia"
 
 // To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
@@ -284,25 +283,8 @@ hotkey-overlay {
     // skip-at-startup
 }
 
-// niri-session imports the environment into systemd, but these aren't set
-// anywhere else. The ssh-agent socket path is fixed by home-manager's
-// services.ssh-agent (see users/sander/home.nix); exporting it here covers
-// tools like `ssh-add` that read SSH_AUTH_SOCK itself rather than going
-// through ~/.ssh/config's IdentityAgent.
-environment {
-    SSH_AUTH_SOCK "/run/user/1000/ssh-agent"
-    SSH_ASKPASS "seahorse-ssh-askpass"
-    SSH_ASKPASS_REQUIRE "prefer"
-}
-
-// Matches home.pointerCursor in desktops/noctalia/home.nix.
-cursor {
-    xcursor-theme "Adwaita"
-    xcursor-size 24
-}
-
 // Allows notification actions and window activation from Noctalia.
-// https://docs.noctalia.dev/noctalia/v5.0.1/compositor-settings/niri/
+// https://docs.noctalia.dev/noctalia/compositor-settings/niri/
 debug {
     honor-xdg-activation-with-invalid-serial
 }
@@ -369,14 +351,14 @@ window-rule {
 }
 
 // Example: enable rounded corners for all windows.
-// (This example rule is commented out with a "/-" in front.)
-/-window-rule {
-    geometry-corner-radius 12
+// Noctalia recommends a radius of 20.
+window-rule {
+    geometry-corner-radius 20
     clip-to-geometry true
 }
 
 // Floating Noctalia settings window.
-// https://docs.noctalia.dev/noctalia/v5.0.1/compositor-settings/niri/
+// https://docs.noctalia.dev/noctalia/compositor-settings/niri/
 window-rule {
     match app-id="dev.noctalia.Noctalia"
     open-floating true
@@ -405,9 +387,18 @@ window-rule {
     default-floating-position x=0 y=40 relative-to="bottom"
 }
 
+// Blur behind all apps, without xray so it shows what's actually behind them.
+// https://docs.noctalia.dev/noctalia/compositor-settings/niri/
+window-rule {
+    background-effect {
+        blur true
+        xray false
+    }
+}
+
 // Noctalia requests blur for its own surfaces (ext-background-effect); keep
 // xray off so the blur shows what's behind instead of only the wallpaper.
-// https://docs.noctalia.dev/noctalia/v5.0.1/compositor-settings/niri/
+// https://docs.noctalia.dev/noctalia/compositor-settings/niri/
 layer-rule {
     match namespace="^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd)$"
     background-effect {
@@ -431,6 +422,12 @@ layer-rule {
     place-within-backdrop true
 }
 
+overview {
+    workspace-shadow {
+        off
+    }
+}
+
 binds {
     // Keys consist of modifiers separated by + signs, followed by an XKB key name
     // in the end. To find an XKB name for a particular key, you may use a program
@@ -448,15 +445,17 @@ binds {
 
     // Suggested binds for running programs: terminal, app launcher, screen locker.
     Mod+T hotkey-overlay-title="Open a Terminal: ghostty" { spawn "ghostty"; }
-    Mod+D hotkey-overlay-title="Run an Application: Noctalia launcher" { spawn-sh "noctalia msg panel-toggle launcher"; }
+    // The app launcher is Noctalia's, on Mod+Space below.
+    // Mod+D hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
     Super+Alt+L hotkey-overlay-title="Lock the Screen: Noctalia" { spawn-sh "noctalia msg session lock"; }
 
     // Noctalia IPC binds.
-    // https://docs.noctalia.dev/noctalia/v5.0.1/compositor-settings/niri/
+    // https://docs.noctalia.dev/noctalia/compositor-settings/niri/
     Mod+Space hotkey-overlay-title="Noctalia: Launcher" { spawn-sh "noctalia msg panel-toggle launcher"; }
     Mod+S hotkey-overlay-title="Noctalia: Control Center" { spawn-sh "noctalia msg panel-toggle control-center"; }
-    Mod+Comma hotkey-overlay-title="Noctalia: Settings" { spawn-sh "noctalia msg settings-toggle"; }
-    Alt+Tab { spawn-sh "noctalia msg window-switcher"; }
+    Mod+Shift+Comma hotkey-overlay-title="Noctalia: Settings" { spawn-sh "noctalia msg settings-toggle"; }
+    Alt+Tab hotkey-overlay-title="Noctalia: Window Switcher" { spawn-sh "noctalia msg window-switcher hold"; }
+    Alt+Shift+Tab { spawn-sh "noctalia msg window-switcher hold reverse"; }
 
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
     // Note: the entire command goes as a single argument. It's passed verbatim to `sh -c`.
@@ -632,9 +631,7 @@ binds {
     Mod+BracketRight { consume-or-expel-window-right; }
 
     // Consume one window from the right to the bottom of the focused column.
-    // Mod+Comma opens Noctalia's settings instead (see above); Mod+BracketLeft/Right
-    // still consume windows into a column.
-    // Mod+Comma  { consume-window-into-column; }
+    Mod+Comma  { consume-window-into-column; }
     // Expel the bottom window from the focused column to the right.
     Mod+Period { expel-window-from-column; }
 
