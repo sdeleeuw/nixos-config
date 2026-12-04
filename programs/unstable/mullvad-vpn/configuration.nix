@@ -7,13 +7,11 @@ in
   services.mullvad-vpn = {
     enable = true;
 
-    # Unstable split Mullvad: `mullvad` is the daemon/CLI, `mullvad-vpn` only the GUI.
-    # The 26.05 module has one `package` option, so the GUI is installed separately;
-    # from 26.11, use `gui.enable` and `gui.package` instead.
+    # `mullvad` is the daemon and CLI, `mullvad-vpn` only the GUI.
     package = unstable.mullvad;
+    gui = {
+      enable = true;
+      package = unstable.mullvad-vpn;
+    };
   };
-
-  environment.systemPackages = [
-    unstable.mullvad-vpn
-  ];
 }

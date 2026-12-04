@@ -1,10 +1,6 @@
 { lib, pkgs, ... }:
 
 {
-  imports = [
-    ./settings-module.nix
-  ];
-
   # Hyprland configs
   home.file.".config/hypr" = {
     source = ./config/hypr;
@@ -17,6 +13,8 @@
 
   # Noctalia configs
   programs.noctalia = {
+    enable = true;
+
     # Sounds are off by default in the stable release.
     settings.audio.enable_sounds = true;
 
@@ -58,12 +56,6 @@
     settings.theme = "noctalia";
   };
 
-  # Wayprompt configs
-  home.file.".config/wayprompt" = {
-    source = ./config/wayprompt;
-    recursive = true;
-  };
-
   # GTK configs
   gtk = {
     enable = true;
@@ -76,6 +68,7 @@
 
   # Pointer cursor
   home.pointerCursor = {
+    enable = true;
     name = "Adwaita";
     size = 24;
     package = pkgs.adwaita-icon-theme;

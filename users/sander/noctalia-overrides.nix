@@ -1,8 +1,8 @@
-{ config, lib, options, ... }:
+{ config, lib, ... }:
 
 {
-  # Only when a desktop that imports Noctalia is active.
-  config = lib.optionalAttrs (options.programs ? noctalia) {
+  # Only on hosts whose desktop turns Noctalia on; home-manager has the option everywhere.
+  config = lib.mkIf config.programs.noctalia.enable {
     programs.noctalia.settings = {
       wallpaper.directory = "${config.home.homeDirectory}/.wallpapers";
       wallpaper.default.path = "${config.home.homeDirectory}/.wallpapers/nordic.jpg";

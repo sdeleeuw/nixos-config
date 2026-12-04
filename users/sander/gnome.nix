@@ -83,6 +83,7 @@
 
     # Apply the Adwaita cursor to GTK and X11/XWayland apps too.
     home.pointerCursor = {
+      enable = true;
       name = "Adwaita";
       size = 24;
       package = pkgs.adwaita-icon-theme;

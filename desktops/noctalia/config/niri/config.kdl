@@ -291,7 +291,7 @@ hotkey-overlay {
 // through ~/.ssh/config's IdentityAgent.
 environment {
     SSH_AUTH_SOCK "/run/user/1000/ssh-agent"
-    SSH_ASKPASS "wayprompt-ssh-askpass"
+    SSH_ASKPASS "seahorse-ssh-askpass"
     SSH_ASKPASS_REQUIRE "prefer"
 }
 
