@@ -4,7 +4,6 @@
   imports =
     [
       ./hardware-configuration.nix
-      ./niri.nix
       ../../desktops/noctalia/configuration.nix
       ../../programs/system/build-essential/configuration.nix
       ../../programs/system/docker/configuration.nix
@@ -36,6 +35,9 @@
 
   networking.hostName = "infinity";
   networking.networkmanager.enable = true;
+
+  # Niri settings for this machine's hardware, included by the desktop's Niri config
+  environment.etc."niri/host.kdl".source = ./config/niri/host.kdl;
 
   users.users = {
     sander = {
