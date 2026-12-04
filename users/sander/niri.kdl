@@ -1,0 +1,14 @@
+// Vibe Typer's recording indicator is a transparent, always-on-top Electron
+// window. The app only knows how to set its own rules through hyprctl and
+// swaymsg, so on niri it would otherwise open as a tiled column. Float it
+// unfocused at the bottom center (40px matches the app's bottom padding).
+window-rule {
+    match app-id="^vibe-typer$" title="^Recording Indicator$"
+    open-floating true
+    open-focused false
+    draw-border-with-background false
+    focus-ring { off; }
+    border { off; }
+    shadow { off; }
+    default-floating-position x=0 y=40 relative-to="bottom"
+}

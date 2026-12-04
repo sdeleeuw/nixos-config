@@ -1,0 +1,4 @@
+// Built-in panel: 2880x1800 on 30 cm, so 1.5 instead of niri's automatic scale.
+output "eDP-1" {
+    scale 1.5
+}

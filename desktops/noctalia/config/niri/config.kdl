@@ -75,7 +75,7 @@ input {
 // Find more information on the wiki:
 // https://niri-wm.github.io/niri/Configuration:-Outputs
 // Remember to uncomment the node by removing "/-"!
-output "eDP-1" {
+/-output "eDP-1" {
     // Uncomment this line to disable this output.
     // off
 
@@ -85,10 +85,10 @@ output "eDP-1" {
     // for the resolution.
     // If the mode is omitted altogether or is invalid, niri will pick one automatically.
     // Run `niri msg outputs` while inside a niri instance to list all outputs and their modes.
-    // mode "1920x1080@120.030"
+    mode "1920x1080@120.030"
 
     // You can use integer or fractional scale, for example use 1.5 for 150% scale.
-    scale 1.5
+    scale 2
 
     // Transform allows to rotate the output counter-clockwise, valid values are:
     // normal, 90, 180, 270, flipped, flipped-90, flipped-180 and flipped-270.
@@ -103,7 +103,7 @@ output "eDP-1" {
     // so to put another output directly adjacent to it on the right, set its x to 1920.
     // If the position is unset or results in an overlap, the output is instead placed
     // automatically.
-    // position x=1280 y=0
+    position x=1280 y=0
 }
 
 // Settings that influence how windows are positioned and sized.
@@ -370,21 +370,6 @@ window-rule {
 window-rule {
     match app-id="^galculator$"
     open-floating true
-}
-
-// Vibe Typer's recording indicator is a transparent, always-on-top Electron
-// window. The app only knows how to set its own rules through hyprctl and
-// swaymsg, so on niri it would otherwise open as a tiled column. Float it
-// unfocused at the bottom center (40px matches the app's bottom padding).
-window-rule {
-    match app-id="^vibe-typer$" title="^Recording Indicator$"
-    open-floating true
-    open-focused false
-    draw-border-with-background false
-    focus-ring { off; }
-    border { off; }
-    shadow { off; }
-    default-floating-position x=0 y=40 relative-to="bottom"
 }
 
 // Blur behind all apps, without xray so it shows what's actually behind them.
@@ -715,6 +700,11 @@ binds {
     // moving the mouse or pressing any other key.
     Mod+Shift+P { power-off-monitors; }
 }
+
+// Settings for this machine (linked to /etc by the host config) and for the
+// user (linked next to this file by their home-manager config).
+include optional=true "/etc/niri/host.kdl"
+include optional=true "user.kdl"
 
 // Noctalia's niri theme template writes noctalia.kdl and tries to append this
 // include to config.kdl, which fails because this file is a read-only store

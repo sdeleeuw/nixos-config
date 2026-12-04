@@ -4,6 +4,7 @@
   imports =
     [
       ./hardware-configuration.nix
+      ./niri.nix
       ../../desktops/noctalia/configuration.nix
       ../../programs/system/build-essential/configuration.nix
       ../../programs/system/docker/configuration.nix
