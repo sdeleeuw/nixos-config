@@ -35,6 +35,26 @@
   boot.loader.efi.canTouchEfiVariables = true;
   boot.initrd.luks.devices.crypted.device = "/dev/disk/by-uuid/d40d6d13-b471-4b97-be69-412983f41d8c";
 
+  time.timeZone = "Europe/Amsterdam";
+  i18n.defaultLocale = "en_US.UTF-8";
+
+  networking.hostName = "t480";
+  networking.networkmanager.enable = true;
+
+  users.users = {
+    sander = {
+      isNormalUser = true;
+      home = "/home/sander";
+      description = "Sander";
+      extraGroups = [
+        "docker"
+        "libvirtd"
+        "networkmanager"
+        "wheel"
+      ];
+    };
+  };
+
   # Hibernate to the swap LV: the gauges misreport near empty, so "10% left" can mean seconds.
   boot.resumeDevice = "/dev/disk/by-uuid/c45eadb1-79eb-4afa-874b-bf0b3a9d41b7";
 
@@ -58,26 +78,6 @@
       STOP_CHARGE_THRESH_BAT0 = 80;
       START_CHARGE_THRESH_BAT1 = 75;
       STOP_CHARGE_THRESH_BAT1 = 80;
-    };
-  };
-
-  time.timeZone = "Europe/Amsterdam";
-  i18n.defaultLocale = "en_US.UTF-8";
-
-  networking.hostName = "t480";
-  networking.networkmanager.enable = true;
-
-  users.users = {
-    sander = {
-      isNormalUser = true;
-      home = "/home/sander";
-      description = "Sander";
-      extraGroups = [
-        "docker"
-        "libvirtd"
-        "networkmanager"
-        "wheel"
-      ];
     };
   };
 
