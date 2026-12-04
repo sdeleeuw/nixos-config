@@ -4,7 +4,6 @@
   imports =
     [
       ./hardware-configuration.nix
-      ./tlp.nix
       ../../desktops/gnome/configuration.nix
       ../../programs/system/build-essential/configuration.nix
       ../../programs/system/docker/configuration.nix
@@ -46,6 +45,20 @@
     percentageLow = 20;
     percentageCritical = 15;
     percentageAction = 10;
+  };
+
+  # GNOME enables power-profiles-daemon by default; it conflicts with TLP.
+  services.power-profiles-daemon.enable = lib.mkForce false;
+
+  services.tlp = {
+    enable = true;
+    settings = {
+      # 80% cap slows cell wear; the start threshold stops small top-up cycles.
+      START_CHARGE_THRESH_BAT0 = 75;
+      STOP_CHARGE_THRESH_BAT0 = 80;
+      START_CHARGE_THRESH_BAT1 = 75;
+      STOP_CHARGE_THRESH_BAT1 = 80;
+    };
   };
 
   time.timeZone = "Europe/Amsterdam";
