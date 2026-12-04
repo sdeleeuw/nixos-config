@@ -72,15 +72,5 @@
       gtk.enable = true;
       x11.enable = true;
     };
-
-    # Mutter auto-picks 125% for the t480's panel and only reads the scale from monitors.xml;
-    # seed it once so Settings > Displays can still change it (other panels ignore it)
-    home.activation.seedMonitorsXml = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-      monitors="$HOME/.config/monitors.xml"
-      if [[ ! -e $monitors ]]; then
-        mkdir -p "$(dirname "$monitors")"
-        install -m 644 ${./config/monitors.xml} "$monitors"
-      fi
-    '';
   };
 }

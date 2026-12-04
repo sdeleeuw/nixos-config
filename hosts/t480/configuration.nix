@@ -40,6 +40,10 @@
   networking.hostName = "t480";
   networking.networkmanager.enable = true;
 
+  # Mutter auto-picks 125% for this panel and only reads the scale from monitors.xml;
+  # a system-wide one sets 100%, and Settings > Displays can still override it per user
+  environment.etc."xdg/monitors.xml".source = ./config/monitors.xml;
+
   # Hibernate to the swap LV
   boot.resumeDevice = "/dev/disk/by-uuid/c45eadb1-79eb-4afa-874b-bf0b3a9d41b7";
 
