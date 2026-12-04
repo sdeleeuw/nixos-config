@@ -30,6 +30,14 @@
   boot.loader.efi.canTouchEfiVariables = true;
   boot.initrd.luks.devices.crypted.device = "/dev/disk/by-uuid/838dee72-0e92-40bc-a08a-e59055930dd2";
 
+  # TUXEDO's drivers for Fn keys, keyboard backlight and the embedded controller
+  hardware.tuxedo-drivers = {
+    enable = true;
+
+    # Stop charging at 80% to slow cell wear; only applies if the EC supports it
+    settings.charging-profile = "stationary";
+  };
+
   time.timeZone = "Europe/Amsterdam";
   i18n.defaultLocale = "en_US.UTF-8";
 
