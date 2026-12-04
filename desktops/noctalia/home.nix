@@ -1,12 +1,6 @@
 { lib, pkgs, ... }:
 
 {
-  # Hyprland configs
-  home.file.".config/hypr" = {
-    source = ./config/hypr;
-    recursive = true;
-  };
-
   # Niri configs. Linked as a single file, not the whole directory, because
   # Noctalia's niri theme template writes noctalia.kdl next to it.
   home.file.".config/niri/config.kdl".source = ./config/niri/config.kdl;
@@ -25,7 +19,6 @@
       "gtk4"
       "qt"
       "ghostty"
-      "hyprland"
       "niri"
     ];
 
@@ -75,7 +68,6 @@
 
     gtk.enable = true;
     x11.enable = true;
-    hyprcursor.enable = true;
   };
 
   # Thunar default settings

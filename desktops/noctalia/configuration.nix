@@ -1,7 +1,7 @@
 { config, lib, pkgs, ... }:
 
 {
-  # Started by Hyprland's autostart.lua and Niri's spawn-at-startup, so no systemd service.
+  # Started by Niri's spawn-at-startup, so no systemd service.
   programs.noctalia = {
     enable = true;
 
@@ -27,12 +27,12 @@
     celluloid
   ];
 
-  programs.hyprland.enable = true;
-
-  # Niri as an alternative compositor while trying it out; pick it in the
-  # greeter. Deliberately no xwayland-satellite: the goal is a session
-  # without X, so apps that need X simply won't start under niri.
+  # Deliberately no xwayland-satellite: the goal is a session without X,
+  # so apps that need X simply won't start.
   programs.niri.enable = true;
+
+  # Real-time scheduling for PipeWire, so audio doesn't crackle under load.
+  security.rtkit.enable = true;
 
   programs.thunar.enable = true;
 
