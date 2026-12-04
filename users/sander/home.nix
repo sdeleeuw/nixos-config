@@ -125,5 +125,5 @@
     install -m 600 ${config.home.file.".ssh/config".source} "$HOME/.ssh/config"
   '';
 
-  home.stateVersion = "26.05";
+  home.stateVersion = "26.11";
 }
