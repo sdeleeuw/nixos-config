@@ -9,5 +9,8 @@ in
   programs.gh = {
     enable = true;
     package = unstable.gh;
+
+    # Home-manager makes config.yml read-only, so set what `gh auth login` would write there
+    settings.git_protocol = "https";
   };
 }
