@@ -1,9 +1,4 @@
-{
-  config,
-  lib,
-  pkgs,
-  ...
-}:
+{ config, lib, pkgs, ... }:
 
 {
   imports =
@@ -19,24 +14,19 @@
       ./oudommen.nix
     ];
 
-  home.username = "sander";
-  home.homeDirectory = "/home/sander";
-
   home.file.".wallpapers" = {
     source = ../../wallpapers;
     recursive = true;
   };
 
-  # Creates ~/Downloads, ~/Documents, ~/Pictures, ~/Music, ~/Videos and
-  # ~/Projects (home-manager's default set, which conveniently already
-  # includes Projects) so the gtk bookmarks below resolve to real
-  # directories instead of dangling shortcuts.
+  # Create the standard folders (Downloads, Documents, …, Projects), so the
+  # bookmarks below point to real directories
   xdg.userDirs = {
     enable = true;
     createDirectories = true;
   };
 
-  # Seed mutable bookmarks once; edit freely afterwards without HM clobbering.
+  # Seed mutable bookmarks once; edit freely afterwards without HM clobbering
   home.activation.seedGtkBookmarks = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     bookmarks="$HOME/.config/gtk-3.0/bookmarks"
     if [[ ! -e $bookmarks ]]; then
@@ -44,6 +34,16 @@
       install -m 644 ${./config/gtk-3.0/bookmarks} "$bookmarks"
     fi
   '';
+
+  # Papirus icons for GTK apps, on every desktop
+  gtk = {
+    enable = true;
+
+    iconTheme = {
+      name = "Papirus";
+      package = pkgs.papirus-icon-theme;
+    };
+  };
 
   programs.git = {
     enable = true;
@@ -54,32 +54,21 @@
   };
 
   home.packages = [
-    # Command-line audio encoders for converting to FLAC and MP3.
+    # Command-line audio encoders for converting to FLAC and MP3
     pkgs.flac
     pkgs.lame
 
-    # ffmpeg and ffprobe, for converting and inspecting audio and video.
+    # ffmpeg and ffprobe, for converting and inspecting audio and video
     pkgs.ffmpeg
 
-    # A python3 on PATH for quick scripts, independent of uv/poetry projects.
+    # A python3 on PATH for quick scripts, independent of uv/poetry projects
     pkgs.python3
   ];
 
-  # For tools installed outside Nix by their own installers.
+  # For tools installed outside Nix by their own installers
   home.sessionPath = [
     "$HOME/.local/bin"
   ];
-
-  # PortAudio (a nix-ld library) is needed by Hermes' prebuilt Python for
-  # microphone capture -- wake word and voice mode. nix-ld makes it loadable,
-  # but sounddevice locates it with ctypes.util.find_library(), which searches
-  # ld.so.cache alone -- absent on NixOS -- so it reports "not found". Putting
-  # the lib dir on LD_LIBRARY_PATH fixes the lookup as well as the dlopen.
-  # environment.d (not home.sessionVariables) so GUI apps launched by the
-  # desktop get it too, not just login shells.
-  systemd.user.sessionVariables.LD_LIBRARY_PATH = "${pkgs.portaudio}/lib";
-
-  programs.vim.enable = true;
 
   programs.bash = {
     enable = true;
@@ -87,35 +76,21 @@
   };
 
   # Fixed-path SSH agent (socket at $XDG_RUNTIME_DIR/ssh-agent) instead of a
-  # password manager's agent. IdentityAgent overrides SSH_AUTH_SOCK for ssh
-  # and git, so this works even without SSH_AUTH_SOCK exported in the shell.
+  # password manager's agent; IdentityAgent below points ssh and git at it
   services.ssh-agent.enable = true;
 
+  # Only our own choices; everything else stays at OpenSSH's defaults
   programs.ssh = {
     enable = true;
-    # The upstream default config is deprecated; pin the values we want
-    # explicitly instead (same defaults as before, plus IdentityAgent).
     enableDefaultConfig = false;
     settings."*" = {
       IdentityAgent = "\${XDG_RUNTIME_DIR}/ssh-agent";
-      ForwardAgent = false;
       AddKeysToAgent = "yes";
-      Compression = false;
-      ServerAliveInterval = 0;
-      ServerAliveCountMax = 3;
-      HashKnownHosts = false;
-      UserKnownHostsFile = "~/.ssh/known_hosts";
-      ControlMaster = "no";
-      ControlPath = "~/.ssh/master-%r@%n:%p";
-      ControlPersist = "no";
     };
   };
 
-  # `programs.ssh` links `~/.ssh/config` to a read-only file in the Nix
-  # store. OpenSSH rejects that target ("Bad owner or permissions") because
-  # the store file isn't owned by the user, which breaks git pushes from
-  # agents. Force the generated symlink to be replaceable, then overwrite it
-  # with a real user-owned copy after each activation.
+  # OpenSSH rejects a config that isn't owned by the user ("Bad owner or permissions"),
+  # e.g. a store symlink inside a sandbox, so replace the link with a user-owned copy
   home.file.".ssh/config".force = true;
 
   home.activation.sshConfig = lib.hm.dag.entryAfter [ "linkGeneration" ] ''

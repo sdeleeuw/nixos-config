@@ -1,5 +1,5 @@
 # NixOS module for this user, imported by each host after its programs/ modules;
-# it pulls in the user's home-manager config (home.nix) as well.
+# it pulls in the user's home-manager config (home.nix) as well
 { config, lib, pkgs, ... }:
 
 {
@@ -33,6 +33,13 @@
   # Nord colors for Noctalia's greeter, on hosts that use it; it runs before login, so system-wide
   services.displayManager.noctalia-greeter.settings.appearance.scheme =
     lib.mkIf config.services.displayManager.noctalia-greeter.enable "Nord";
+
+  # Hermes' prebuilt Python records audio through PortAudio: nix-ld makes it loadable, and
+  # LD_LIBRARY_PATH lets sounddevice's find_library() (which only checks ld.so.cache) find it
+  programs.nix-ld.libraries = [
+    pkgs.portaudio
+  ];
+  home-manager.users.sander.systemd.user.sessionVariables.LD_LIBRARY_PATH = "${pkgs.portaudio}/lib";
 
   home-manager.users.sander.imports = [
     ./home.nix

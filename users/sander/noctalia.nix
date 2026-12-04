@@ -1,10 +1,10 @@
-{ config, lib, pkgs, ... }:
+{ config, lib, ... }:
 
 {
-  # Only on hosts whose desktop turns Noctalia on; home-manager has the option everywhere.
+  # Only on hosts whose desktop turns Noctalia on; home-manager has the option everywhere
   config = lib.mkIf config.programs.noctalia.enable {
     programs.noctalia.settings = {
-      # Sounds are off by default in the stable release.
+      # Sounds are off by default in the stable release
       audio.enable_sounds = true;
 
       theme.builtin = "Nord";
@@ -44,15 +44,6 @@
         "galculator"
         "it.mijorus.gearlever"
       ];
-    };
-
-    gtk = {
-      enable = true;
-
-      iconTheme = {
-        name = "Papirus";
-        package = pkgs.papirus-icon-theme;
-      };
     };
 
     # Window rules for this user's own apps, included by the desktop's Niri config
