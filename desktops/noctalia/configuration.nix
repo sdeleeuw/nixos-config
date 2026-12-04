@@ -10,10 +10,7 @@
   programs.niri.enable = true;
 
   # Graphical login via greetd, with Noctalia's greeter
-  services.displayManager.noctalia-greeter = {
-    enable = true;
-    settings.appearance.scheme = "Nord";
-  };
+  services.displayManager.noctalia-greeter.enable = true;
 
   # Sessions aren't linked into /run/current-system/sw, so the greeter only finds them
   # through XDG_DATA_DIRS. The module's own command doesn't set it
@@ -29,6 +26,9 @@
   environment.systemPackages = with pkgs; [
     # Required for Noctalia's GTK3 template
     adw-gtk3
+
+    # Terminal
+    ghostty
 
     # Wayland clipboard CLI
     wl-clipboard
@@ -55,9 +55,8 @@
   };
   environment.sessionVariables.SSH_ASKPASS_REQUIRE = "prefer";
 
-  # sander always gets this desktop's home-manager config on any host that
-  # imports this module. Other users are unaffected
-  home-manager.users.sander.imports = [
+  # Every home-manager user on this host gets the desktop's per-user defaults
+  home-manager.sharedModules = [
     ./home.nix
   ];
 }

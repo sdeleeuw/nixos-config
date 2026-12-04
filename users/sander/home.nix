@@ -15,7 +15,7 @@
       ../../programs/unstable/vscodium/home.nix
       ../../programs/unstable/zed-editor/home.nix
       ./gnome.nix
-      ./noctalia-overrides.nix
+      ./noctalia.nix
       ./oudommen.nix
     ];
 
