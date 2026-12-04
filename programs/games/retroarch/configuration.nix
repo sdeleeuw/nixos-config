@@ -1,13 +1,13 @@
 { pkgs, ... }:
 
 {
-  # These cores carry non-commercial licenses.
+  # These cores carry non-commercial licenses
   nixpkgs.config.allowUnfreePackages = [
     "libretro-genesis-plus-gx"
     "libretro-snes9x"
   ];
 
-  # A bare `retroarch` ships without cores, so list the ones to include.
+  # A bare `retroarch` ships without cores, so list the ones to include
   environment.systemPackages = [
     (pkgs.retroarch.withCores (cores: with cores; [
       flycast # Sega Dreamcast

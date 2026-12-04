@@ -5,10 +5,8 @@
     pkgs.fnm
   ];
 
-  # fnm has no NixOS/home-manager module, so set up its shell integration
-  # manually. --use-on-cd auto-switches Node versions when entering a
-  # directory with .node-version / .nvmrc. Use the store path so it works
-  # regardless of PATH ordering.
+  # No home-manager module for fnm; --use-on-cd switches Node versions per
+  # directory (.node-version, .nvmrc)
   programs.bash.initExtra = ''
     eval "$(${pkgs.fnm}/bin/fnm env --use-on-cd --shell bash)"
   '';

@@ -1,7 +1,7 @@
 { pkgs, ... }:
 
 {
-  # Let prebuilt (non-Nix) Linux binaries run, with the libraries Electron apps expect.
+  # Let prebuilt (non-Nix) Linux binaries run, with the libraries Electron apps expect
   programs.nix-ld.enable = true;
   programs.nix-ld.libraries = with pkgs; [
     alsa-lib
