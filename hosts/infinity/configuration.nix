@@ -13,8 +13,8 @@
       ../../programs/stable/google-chrome/configuration.nix
       ../../programs/stable/libreoffice/configuration.nix
       ../../programs/stable/librewolf/configuration.nix
+      ../../programs/stable/mpv/configuration.nix
       ../../programs/stable/virt-manager/configuration.nix
-      ../../programs/stable/vlc/configuration.nix
       ../../programs/unstable/1password/configuration.nix
       ../../programs/unstable/mullvad-vpn/configuration.nix
       ../../programs/unstable/signal-desktop/configuration.nix

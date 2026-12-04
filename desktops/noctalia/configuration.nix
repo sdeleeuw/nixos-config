@@ -18,9 +18,13 @@
     '')
     # Wayland clipboard CLI
     wl-clipboard
+
     # Utilities
     galculator
     mousepad
+
+    # Video player, a GTK frontend for mpv.
+    celluloid
   ];
 
   programs.hyprland.enable = true;

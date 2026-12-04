@@ -10,11 +10,8 @@
     gnome-user-docs
   ];
 
-  # Give Qt apps an Adwaita-style titlebar and colours so they match GNOME.
+  # Adwaita-style titlebars for Qt 6 apps; Qt 6 picks it up on GNOME without extra config.
   environment.systemPackages = with pkgs; [
-    qadwaitadecorations
     qadwaitadecorations-qt6
-    qgnomeplatform
-    qgnomeplatform-qt6
   ];
 }

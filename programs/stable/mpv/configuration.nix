@@ -2,6 +2,6 @@
 
 {
   environment.systemPackages = [
-    pkgs.vlc
+    pkgs.mpv
   ];
 }
