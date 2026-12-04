@@ -11,7 +11,6 @@
       ../../programs/unstable/zed-editor/home.nix
       ./gnome.nix
       ./noctalia.nix
-      ./oudommen.nix
     ];
 
   home.file.".wallpapers" = {
@@ -73,6 +72,12 @@
   programs.bash = {
     enable = true;
     shellAliases.dc = "docker compose";
+  };
+
+  # Loads a project's Nix dev shell from its .envrc on cd; nix-direnv caches it
+  programs.direnv = {
+    enable = true;
+    nix-direnv.enable = true;
   };
 
   # Fixed-path SSH agent (socket at $XDG_RUNTIME_DIR/ssh-agent) instead of a
