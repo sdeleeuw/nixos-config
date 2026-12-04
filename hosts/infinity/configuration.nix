@@ -1,4 +1,4 @@
-{ config, lib, ... }:
+{ ... }:
 
 {
   imports =
@@ -39,7 +39,6 @@
   users.users = {
     sander = {
       isNormalUser = true;
-      home = "/home/sander";
       description = "Sander";
       extraGroups = [
         "docker"

@@ -1,4 +1,4 @@
-{ config, lib, ... }:
+{ lib, ... }:
 
 {
   imports =
@@ -44,7 +44,6 @@
   users.users = {
     sander = {
       isNormalUser = true;
-      home = "/home/sander";
       description = "Sander";
       extraGroups = [
         "docker"
@@ -55,25 +54,24 @@
     };
   };
 
-  # Hibernate to the swap LV: the gauges misreport near empty, so "10% left" can mean seconds.
+  # Hibernate to the swap LV
   boot.resumeDevice = "/dev/disk/by-uuid/c45eadb1-79eb-4afa-874b-bf0b3a9d41b7";
 
+  # The gauges misreport near empty, so "10% left" can mean seconds: hibernate early
   services.upower = {
-    enable = true;
-    # Act at 10%, not the default 2%: the drop skips straight past the low end.
     criticalPowerAction = "Hibernate";
     percentageLow = 20;
     percentageCritical = 15;
     percentageAction = 10;
   };
 
-  # GNOME enables power-profiles-daemon by default; it conflicts with TLP.
+  # GNOME enables power-profiles-daemon by default; it conflicts with TLP
   services.power-profiles-daemon.enable = lib.mkForce false;
 
   services.tlp = {
     enable = true;
     settings = {
-      # 80% cap slows cell wear; the start threshold stops small top-up cycles.
+      # 80% cap slows cell wear; the start threshold stops small top-up cycles
       START_CHARGE_THRESH_BAT0 = 75;
       STOP_CHARGE_THRESH_BAT0 = 80;
       START_CHARGE_THRESH_BAT1 = 75;
