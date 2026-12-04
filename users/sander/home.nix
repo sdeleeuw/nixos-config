@@ -15,7 +15,6 @@
       ../../programs/unstable/vscodium/home.nix
       ../../programs/unstable/zed-editor/home.nix
       ./gnome.nix
-      ./niri.nix
       ./noctalia.nix
       ./oudommen.nix
     ];
@@ -42,7 +41,7 @@
     bookmarks="$HOME/.config/gtk-3.0/bookmarks"
     if [[ ! -e $bookmarks ]]; then
       mkdir -p "$(dirname "$bookmarks")"
-      install -m 644 ${./gtk-3.0/bookmarks} "$bookmarks"
+      install -m 644 ${./config/gtk-3.0/bookmarks} "$bookmarks"
     fi
   '';
 

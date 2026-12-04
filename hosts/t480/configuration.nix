@@ -27,8 +27,7 @@
       ../../programs/games/ppsspp/configuration.nix
       ../../programs/games/retroarch/configuration.nix
       ../../programs/games/supertuxkart/configuration.nix
-      ../../users/sander/1password.nix
-      ../../users/sander/vibe-typer.nix
+      ../../users/sander/configuration.nix
     ];
 
   boot.loader.systemd-boot.enable = true;
@@ -40,19 +39,6 @@
 
   networking.hostName = "t480";
   networking.networkmanager.enable = true;
-
-  users.users = {
-    sander = {
-      isNormalUser = true;
-      description = "Sander";
-      extraGroups = [
-        "docker"
-        "libvirtd"
-        "networkmanager"
-        "wheel"
-      ];
-    };
-  };
 
   # Hibernate to the swap LV
   boot.resumeDevice = "/dev/disk/by-uuid/c45eadb1-79eb-4afa-874b-bf0b3a9d41b7";

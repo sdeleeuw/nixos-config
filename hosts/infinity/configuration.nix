@@ -21,9 +21,7 @@
       ../../programs/unstable/slack/configuration.nix
       ../../programs/unstable/spotify/configuration.nix
       ../../programs/unstable/tailscale/configuration.nix
-      ../../users/sander/1password.nix
-      ../../users/sander/noctalia-greeter.nix
-      ../../users/sander/vibe-typer.nix
+      ../../users/sander/configuration.nix
     ];
 
   boot.loader.systemd-boot.enable = true;
@@ -35,19 +33,6 @@
 
   networking.hostName = "infinity";
   networking.networkmanager.enable = true;
-
-  users.users = {
-    sander = {
-      isNormalUser = true;
-      description = "Sander";
-      extraGroups = [
-        "docker"
-        "libvirtd"
-        "networkmanager"
-        "wheel"
-      ];
-    };
-  };
 
   # Niri settings for this machine's hardware, included by the desktop's Niri config
   environment.etc."niri/host.kdl".source = ./config/niri/host.kdl;

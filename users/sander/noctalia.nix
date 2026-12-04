@@ -55,6 +55,9 @@
       };
     };
 
+    # Window rules for this user's own apps, included by the desktop's Niri config
+    home.file.".config/niri/user.kdl".source = ./config/niri/user.kdl;
+
     # Thunar opens in the details view
     xfconf.settings.thunar = {
       "default-view" = "ThunarDetailsView";

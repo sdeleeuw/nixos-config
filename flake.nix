@@ -28,7 +28,6 @@
                 useGlobalPkgs = true;
                 useUserPackages = true;
                 extraSpecialArgs = { inherit inputs; };
-                users.sander = import ./users/sander/home.nix;
               };
             }
           ];
@@ -48,7 +47,6 @@
                 useGlobalPkgs = true;
                 useUserPackages = true;
                 extraSpecialArgs = { inherit inputs; };
-                users.sander = import ./users/sander/home.nix;
               };
             }
           ];

@@ -100,7 +100,7 @@
       monitors="$HOME/.config/monitors.xml"
       if [[ ! -e $monitors ]]; then
         mkdir -p "$(dirname "$monitors")"
-        install -m 644 ${./monitors.xml} "$monitors"
+        install -m 644 ${./config/monitors.xml} "$monitors"
       fi
     '';
   };
