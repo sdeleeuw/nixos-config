@@ -4,8 +4,9 @@
   services.displayManager.gdm.enable = true;
   services.desktopManager.gnome.enable = true;
 
-  # Drop the onboarding/documentation apps; keep the rest of the GNOME suite.
+  # Drop the onboarding/documentation apps and GNOME Web; keep the rest of the GNOME suite
   environment.gnome.excludePackages = with pkgs; [
+    epiphany
     gnome-tour
     gnome-user-docs
   ];
