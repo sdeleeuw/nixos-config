@@ -7,7 +7,7 @@ This file provides guidance to AI coding agents (Claude Code, OpenCode, etc.) wh
 Personal NixOS flake configuration for two laptops, using home-manager as a flake module. There is one user, `sander`.
 
 - `infinity`: runs the Noctalia desktop on the Niri compositor.
-- `t480`: a ThinkPad T480 that runs GNOME and also has the `programs/games/` modules and TLP.
+- `t480`: a ThinkPad T480 that also runs Noctalia on Niri, plus the `programs/games/` modules and TLP. `desktops/gnome/` is currently imported by no host.
 
 Each host imports its own list of `programs/system/`, `programs/stable/`, `programs/unstable/` and `programs/games/` modules, in that order and alphabetically within each group. When adding a program, ask which host(s) it's for, or add it to every host's imports if it's meant to be general. Don't assume `infinity` is the only host.
 

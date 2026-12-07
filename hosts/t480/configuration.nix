@@ -4,7 +4,7 @@
   imports =
     [
       ./hardware-configuration.nix
-      ../../desktops/gnome/configuration.nix
+      ../../desktops/noctalia/configuration.nix
       ../../programs/system/build-essential/configuration.nix
       ../../programs/system/docker/configuration.nix
       ../../programs/system/nix-ld/configuration.nix
@@ -40,9 +40,8 @@
   networking.hostName = "t480";
   networking.networkmanager.enable = true;
 
-  # Mutter auto-picks 125% for this panel and only reads the scale from monitors.xml;
-  # a system-wide one sets 100%, and Settings > Displays can still override it per user
-  environment.etc."xdg/monitors.xml".source = ./config/monitors.xml;
+  # Niri settings for this machine's hardware, included by the desktop's Niri config
+  environment.etc."niri/host.kdl".source = ./config/niri/host.kdl;
 
   # Hibernate to the swap LV
   boot.resumeDevice = "/dev/disk/by-uuid/c45eadb1-79eb-4afa-874b-bf0b3a9d41b7";
@@ -55,7 +54,7 @@
     percentageAction = 10;
   };
 
-  # GNOME enables power-profiles-daemon by default; it conflicts with TLP
+  # Noctalia's recommended services enable power-profiles-daemon; it conflicts with TLP
   services.power-profiles-daemon.enable = lib.mkForce false;
 
   services.tlp = {
