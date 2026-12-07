@@ -39,7 +39,37 @@
 
     # Video player, a GTK frontend for mpv
     celluloid
+
+    # Image viewer
+    imv
+
+    # Document viewer, with plugins for PDF (mupdf), PostScript, DjVu and comics
+    zathura
   ];
+
+  # Default apps in /etc/xdg/mimeapps.list; a user's own mimeapps.list still wins
+  xdg.mime.defaultApplications =
+    let
+      images = [
+        "image/avif"
+        "image/bmp"
+        "image/gif"
+        "image/heif"
+        "image/jpeg"
+        "image/jxl"
+        "image/png"
+        "image/svg+xml"
+        "image/tiff"
+        "image/webp"
+      ];
+    in
+    lib.genAttrs images (_: "imv.desktop")
+    // {
+      "application/pdf" = "org.pwmt.zathura-pdf-mupdf.desktop";
+
+      # zathura's comic plugin also claims folders; keep them in the file manager
+      "inode/directory" = "thunar.desktop";
+    };
 
   # Thunar file manager
   programs.thunar.enable = true;
