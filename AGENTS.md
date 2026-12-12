@@ -6,8 +6,8 @@ This file provides guidance to AI coding agents (Claude Code, OpenCode, etc.) wh
 
 Personal NixOS flake configuration for two laptops, using home-manager as a flake module. There is one user, `sander`.
 
-- `infinity`: runs the Noctalia desktop on the Niri compositor.
-- `t480`: a ThinkPad T480 that also runs Noctalia on Niri, plus the `programs/games/` modules and TLP. `desktops/gnome/` is currently imported by no host.
+- `infinity`: runs GNOME (`desktops/gnome/`).
+- `t480`: a ThinkPad T480 that runs the Noctalia desktop on the Niri compositor, plus the `programs/games/` modules and TLP.
 
 Each host imports its own list of `programs/system/`, `programs/stable/`, `programs/unstable/` and `programs/games/` modules, in that order and alphabetically within each group. When adding a program, ask which host(s) it's for, or add it to every host's imports if it's meant to be general. Don't assume `infinity` is the only host.
 
@@ -64,4 +64,4 @@ Modules are split by concern and composed via imports:
 
 ### Hardware note
 
-`infinity` is a laptop whose built-in panel is `eDP-1`, not a desktop with a fixed external monitor. Don't hardcode external output names (e.g. `DP-1`) into Niri output or workspace config (which belongs in `hosts/infinity/config/niri/host.kdl`) unless the rule is meant to apply only while docked — it silently breaks (or leaves things in an unexpected state, e.g. wrong starting workspace) when undocked.
+Both hosts are laptops whose built-in panel is `eDP-1`, not desktops with a fixed external monitor. Don't hardcode external output names (e.g. `DP-1`) into Niri output or workspace config (which belongs in `hosts/<name>/config/niri/host.kdl`) unless the rule is meant to apply only while docked — it silently breaks (or leaves things in an unexpected state, e.g. wrong starting workspace) when undocked.

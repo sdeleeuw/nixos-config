@@ -4,7 +4,7 @@
   imports =
     [
       ./hardware-configuration.nix
-      ../../desktops/noctalia/configuration.nix
+      ../../desktops/gnome/configuration.nix
       ../../programs/system/build-essential/configuration.nix
       ../../programs/system/docker/configuration.nix
       ../../programs/system/nix-ld/configuration.nix
@@ -33,9 +33,6 @@
 
   networking.hostName = "infinity";
   networking.networkmanager.enable = true;
-
-  # Niri settings for this machine's hardware, included by the desktop's Niri config
-  environment.etc."niri/host.kdl".source = ./config/niri/host.kdl;
 
   # TUXEDO's drivers for Fn keys, keyboard backlight and the embedded controller
   hardware.tuxedo-drivers = {
