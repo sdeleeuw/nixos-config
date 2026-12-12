@@ -39,8 +39,6 @@
         "proton.vpn.app.gtk"
         "vibe_typer"
         "spotify"
-        "writer"
-        "calc"
         "org.xfce.mousepad"
         "galculator"
         "it.mijorus.gearlever"

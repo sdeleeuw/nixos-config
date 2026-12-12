@@ -52,8 +52,6 @@
         "proton.vpn.app.gtk.desktop"
         "vibe_typer.desktop"
         "spotify.desktop"
-        "writer.desktop"
-        "calc.desktop"
         "org.gnome.TextEditor.desktop"
         "org.gnome.Calculator.desktop"
         "it.mijorus.gearlever.desktop"
