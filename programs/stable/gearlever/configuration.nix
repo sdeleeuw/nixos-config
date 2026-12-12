@@ -19,6 +19,20 @@
   };
 
   environment.systemPackages = [
-    pkgs.gearlever
+    (pkgs.gearlever.override {
+      python3Packages = pkgs.python3Packages.overrideScope (
+        final: prev: {
+          # desktop-entry-lib 3.1 writes StartupWMClass under the TryExec key, which hides
+          # apps that set it from Gear Lever's list; fixed upstream in 4.1
+          desktop-entry-lib = prev.desktop-entry-lib.overridePythonAttrs (old: {
+            postPatch = (old.postPatch or "") + ''
+              substituteInPlace desktop_entry_lib/__init__.py \
+                --replace-fail 'text += f"TryExec={self.StartupWMClass}\n"' \
+                               'text += f"StartupWMClass={self.StartupWMClass}\n"'
+            '';
+          });
+        }
+      );
+    })
   ];
 }
