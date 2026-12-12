@@ -71,6 +71,7 @@
 
   programs.git.enable = true;
   programs.vim.enable = true;
+  programs.htop.enable = true;
 
   nix.settings.experimental-features = [
     "nix-command"
