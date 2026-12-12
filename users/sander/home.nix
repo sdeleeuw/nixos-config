@@ -80,6 +80,12 @@
     nix-direnv.enable = true;
   };
 
+  # Initial Ghostty window size in cells; only written where a desktop enables Ghostty
+  programs.ghostty.settings = {
+    window-width = 120;
+    window-height = 40;
+  };
+
   # Fixed-path SSH agent (socket at $XDG_RUNTIME_DIR/ssh-agent) instead of a
   # password manager's agent; IdentityAgent below points ssh and git at it
   services.ssh-agent.enable = true;
