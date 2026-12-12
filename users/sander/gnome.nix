@@ -54,7 +54,6 @@
         "spotify.desktop"
         "org.gnome.TextEditor.desktop"
         "org.gnome.Calculator.desktop"
-        "it.mijorus.gearlever.desktop"
       ];
     };
 
