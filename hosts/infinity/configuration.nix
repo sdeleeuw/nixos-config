@@ -16,7 +16,8 @@
       ../../programs/stable/mpv/configuration.nix
       ../../programs/stable/virt-manager/configuration.nix
       ../../programs/unstable/1password/configuration.nix
-      ../../programs/unstable/mullvad-vpn/configuration.nix
+      ../../programs/unstable/proton-pass/configuration.nix
+      ../../programs/unstable/proton-vpn/configuration.nix
       ../../programs/unstable/signal-desktop/configuration.nix
       ../../programs/unstable/slack/configuration.nix
       ../../programs/unstable/spotify/configuration.nix
