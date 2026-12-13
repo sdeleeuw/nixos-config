@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ lib, pkgs, ... }:
 
 {
   imports =
@@ -68,6 +68,18 @@
       STOP_CHARGE_THRESH_BAT1 = 80;
     };
   };
+
+  # Let the seat user open XREAL glasses' HID interfaces (IMU, MCU) without root;
+  # xr-hardware's rules miss newer models. Numbered below 73-seat-late so uaccess applies
+  services.udev.packages = [
+    (pkgs.writeTextFile {
+      name = "xreal-udev-rules";
+      destination = "/etc/udev/rules.d/70-xreal.rules";
+      text = ''
+        SUBSYSTEM=="hidraw", ATTRS{idVendor}=="3318", TAG+="uaccess"
+      '';
+    })
+  ];
 
   programs.git.enable = true;
   programs.vim.enable = true;

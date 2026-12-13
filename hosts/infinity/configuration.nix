@@ -1,4 +1,4 @@
-{ ... }:
+{ pkgs, ... }:
 
 {
   imports =
@@ -45,6 +45,18 @@
 
   # Hibernate to the swap LV, also used by UPower's default critical action (HybridSleep)
   boot.resumeDevice = "/dev/disk/by-uuid/cb3dc79e-5253-4644-8665-3c73f52d29ae";
+
+  # Let the seat user open XREAL glasses' HID interfaces (IMU, MCU) without root;
+  # xr-hardware's rules miss newer models. Numbered below 73-seat-late so uaccess applies
+  services.udev.packages = [
+    (pkgs.writeTextFile {
+      name = "xreal-udev-rules";
+      destination = "/etc/udev/rules.d/70-xreal.rules";
+      text = ''
+        SUBSYSTEM=="hidraw", ATTRS{idVendor}=="3318", TAG+="uaccess"
+      '';
+    })
+  ];
 
   programs.git.enable = true;
   programs.vim.enable = true;
